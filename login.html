@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALPHA Management Information System</title>
+<title>Security Awareness Demo</title>
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -216,76 +216,70 @@ footer{
 
 <header>
     <div class="logo">
-        ALPHA Management Information System
+        Authorized Security Awareness Demo
     </div>
 
     <nav>
-        <a href="#"><i class="fa fa-home"></i> Home</a>
-        <a href="#"><i class="fa fa-users"></i> Profiles</a>
-        <a href="#"><i class="fa fa-briefcase"></i> Careers</a>
-        <a href="#"><i class="fa fa-envelope"></i> Staff Email</a>
-        <a href="#"><i class="fa fa-envelope"></i> Student Email</a>
+        <a href="#"><i class="fa fa-shield"></i> Training Simulation</a>
     </nav>
 </header>
 
 <div class="login-card">
 
     <div class="card-top">
-        <img src="UCU.png.jpg" alt="UCU Logo">
-
         <div>
-            <h1>UGANDA CHRISTIAN<br>UNIVERSITY</h1>
-            <p>A Centre of Excellence in the Heart of Africa</p>
+            <h1>Security Awareness<br>Demonstration</h1>
+            <p>Training simulation only. Do not enter real credentials.</p>
         </div>
     </div>
 
-    <form class="card-middle" method="post" action="process.php">
+    <form class="card-middle" id="demoForm">
 
         <div class="input-box">
             <i class="fa fa-envelope"></i>
-            <input id="usernameInput" name="username" type="text"
-            placeholder="Username or access number" required>
+            <input id="usernameInput" type="text" autocomplete="off"
+            placeholder="Demo username (do not use a real one)">
         </div>
 
         <div class="input-box">
             <i class="fa fa-lock"></i>
-            <input id="passwordInput" name="password" type="password"
-            placeholder="Password" required>
+            <input id="passwordInput" type="password" autocomplete="new-password"
+            placeholder="Demo password (do not use a real one)">
         </div>
 
         <button id="nextBtn" type="submit">
-            NEXT <i class="fa fa-chevron-right"></i>
+            Run demo <i class="fa fa-chevron-right"></i>
         </button>
 
     </form>
 
     <div class="card-bottom">
         <p>
-            By signing in, I agree to the
-            <a href="#">Terms & Conditions</a>
+            This page does not authenticate users or send entered text anywhere.
         </p>
 
-        <a href="#" id="forgotLink">Forgot Password? Reset Here</a>
+        <span id="demoMessage" role="status"></span>
     </div>
 
 </div>
 
 <footer>
-    © 2026 Uganda Christian University
+    Authorized security awareness demo
 </footer>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const nextBtn = document.getElementById('nextBtn');
+        const demoForm = document.getElementById('demoForm');
         const usernameInput = document.getElementById('usernameInput');
-        const forgotLink = document.getElementById('forgotLink');
+        const passwordInput = document.getElementById('passwordInput');
+        const demoMessage = document.getElementById('demoMessage');
         const navLinks = document.querySelectorAll('nav a');
 
-        // The submit button now sends the form data to process.php on the server.
-
-        forgotLink.addEventListener('click', function(event) {
+        demoForm.addEventListener('submit', function(event) {
             event.preventDefault();
-            alert('Password reset instructions will be sent to your registered email.');
+            usernameInput.value = '';
+            passwordInput.value = '';
+            demoMessage.textContent = 'Demo complete. Never enter real credentials into an unverified page.';
         });
 
         navLinks.forEach(function(link) {
